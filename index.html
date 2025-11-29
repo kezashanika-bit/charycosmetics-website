@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Japhett's Bar & Grill</title>
+  <link rel="stylesheet" href="main.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cherry+Swash&family=Roboto&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#about">About Us</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="home" class="hero animated-bg">
+    <h1 class="glow-text">Japhett's Bar & Grill</h1>
+    <p class="pulse-text">Brochettes • Fried Potatoes • Beers</p>
+    <a href="#menu" class="btn bounce-btn">Explore Our Menu</a>
+  </header>
+
+  <!-- Welcome Section -->
+  <section class="welcome">
+    <h2>Welcome to Japhett's</h2>
+    <p>Step into Kigali’s favorite nightlife spot where sizzling brochettes, crispy fries, and cold beers bring people together.<br> Whether you’re here for a casual 
+      evening or a lively night out,<br> we’ve got the flavor and vibe you’re looking for.</p>
+  </section>
+
+  <!-- Menu Section -->
+  <section id="menu" class="menu">
+    <h2>🍢 Brochettes</h2>
+    <div class="menu-items">
+      <div class="item"><h3>Beef Brochette</h3><p>Juicy grilled beef skewers.</p><span class="price">3000 RWF</span></div>
+      <div class="item"><h3>Chicken Brochette</h3><p>Tender chicken marinated with spices.</p><span class="price">2800 RWF</span></div>
+      <div class="item"><h3>Goat Brochette</h3><p>Rich flavor, grilled to perfection.</p><span class="price">3500 RWF</span></div>
+      <div class="item"><h3>Fish Brochette</h3><p>Fresh fish skewers with smoky touch.</p><span class="price">3200 RWF</span></div>
+    </div>
+
+    <h2>🍟 Fried Potatoes</h2>
+    <div class="menu-items">
+      <div class="item"><h3>Classic Fries</h3><p>Crispy golden fries.</p><span class="price">1500 RWF</span></div>
+      <div class="item"><h3>Spicy Fries</h3><p>Fries tossed with chili and paprika.</p><span class="price">1800 RWF</span></div>
+      <div class="item"><h3>Potato Wedges</h3><p>Thick‑cut wedges with crunch.</p><span class="price">2000 RWF</span></div>
+    </div>
+
+    <h2>🍺 Beers</h2>
+    <div class="menu-items">
+      <div class="item"><h3>Primus</h3><p>Classic Rwandan lager.</p><span class="price">1000 RWF</span></div>
+      <div class="item"><h3>Mützig</h3><p>Premium beer with smooth finish.</p><span class="price">1200 RWF</span></div>
+      <div class="item"><h3>Skol</h3><p>Light and easy‑drinking.</p><span class="price">1000 RWF</span></div>
+      <div class="item"><h3>Imported Beers</h3><p>International favorites.</p><span class="price">from 2000 RWF</span></div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="gallery">
+    <h2>Gallery</h2>
+    <div class="gallery-grid">
+      <img src="81b2e460fadc8dfc91b038dc1888daf3.jpg" alt="Brochettes">
+      <img src="Fried Plantain.jpg" alt="Fried Potatoes">
+      <img src="5 Best Inexpensive Whiskeys Under $40 that Don’t Taste Cheap.jpg" alt="Beers">
+      <img src="images/bar.jpg" alt="Bar Atmosphere">
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <h2>About Us</h2>
+    <p>Founded in Kagugu, Japhett's Bar & Grill is more than just a place to eat <br> it’s a community hub where friends gather, laughter flows, and the grill never stops sizzling.</p> <br>
+    <p>We specialize in authentic brochettes, crispy fried potatoes, and a wide variety of beers.<br> Our mission is simple: great taste, great company, and unforgettable nights.</p>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <p>Reach us directly or send us a message below.</p>
+    <div class="contact-container">
+      <form class="contact-form">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="name" required>
+        <label for="email">Your Email</label>
+        <input type="email" id="email" name="email" required>
+        <label for="message">Your Message</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+      <div class="contact-info">
+        <h3>Reach Us</h3>
+        <p>Email: info@japhettsbar.com</p>
+        <p>Phone: +250 781 276 136</p>
+        <p>Address: Kagugu, Gasabo City, Rwanda</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Background Music Player -->
+  <section class="music-player">
+    <button id="music-toggle" class="btn">🎵 Play Music</button>
+    <audio id="bg-music" loop>
+      <source src="music/bar-track.mp3" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Japhett's Bar & Grill. All rights reserved.</p>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button id="back-to-top">⬆ Back to Top</button>
+
+  <!-- Scripts -->
+  <script>
+    // Music Toggle
+    const musicToggle = document.getElementById('music-toggle');
+    const bgMusic = document.getElementById('bg-music');
+    let isPlaying = false;
+    musicToggle.addEventListener('click', () => {
+      if (isPlaying) {
+        bgMusic.pause();
+        musicToggle.textContent = "🎵 Play Music";
+      } else {
+        bgMusic.play();
+        musicToggle.textContent = "⏸ Pause Music";
+      }
+      isPlaying = !isPlaying;
+    });
+
+    // Back to Top Button
+    const backToTop = document.getElementById("back-to-top");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 300) {
+        backToTop.style.display = "block";
+      } else {
+        backToTop.style.display = "none";
+      }
+    });
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Section Fade-in Animation
+    const sections = document.querySelectorAll("section");
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.2 });
+    sections.forEach(section => observer.observe(section));
+  </script>
+
+</body>
+</html>
